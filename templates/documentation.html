@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Documentation - Student Performance Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .nav-links {
+            margin-top: 20px;
+        }
+        
+        .nav-links a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: #764ba2;
+        }
+        
+        .section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .section p {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        
+        .section ul, .section ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .section li {
+            margin-bottom: 8px;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .warning {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+        }
+        
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Project Documentation</h1>
+            <p style="font-size: 1.2em; color: #666;">Student Performance Prediction - End-to-End ML Project</p>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/predictdata">Make Prediction</a>
+            </div>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="section">
+            <h2>1. Project Overview</h2>
+            <p>This is an <span class="highlight">End-to-End Machine Learning Project</span> designed to predict student math scores based on various demographic and academic features. The project follows industry best practices with a modular architecture, comprehensive logging, and a user-friendly web interface.</p>
+            <p>The system uses multiple machine learning algorithms, performs hyperparameter tuning, and selects the best-performing model automatically.</p>
+        </div>
+
+        <!-- Problem Statement -->
+        <div class="section">
+            <h2>2. Problem Statement</h2>
+            <p>The goal is to predict a student's <strong>math score</strong> using the following input features:</p>
+            <ul>
+                <li><strong>Gender</strong> - Male or Female</li>
+                <li><strong>Race/Ethnicity</strong> - Group A, B, C, D, or E</li>
+                <li><strong>Parental Level of Education</strong> - Various education levels</li>
+                <li><strong>Lunch Type</strong> - Standard or Free/Reduced</li>
+                <li><strong>Test Preparation Course</strong> - Completed or None</li>
+                <li><strong>Reading Score</strong> - Numerical score (0-100)</li>
+                <li><strong>Writing Score</strong> - Numerical score (0-100)</li>
+            </ul>
+        </div>
+
+        <!-- Dataset Details -->
+        <div class="section">
+            <h2>3. Dataset Details</h2>
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td><strong>Source</strong></td>
+                    <td>Kaggle - Students Performance in Exams Dataset</td>
+                </tr>
+                <tr>
+                    <td><strong>Size</strong></td>
+                    <td>1,000 rows × 8 columns</td>
+                </tr>
+                <tr>
+                    <td><strong>Categorical Features</strong></td>
+                    <td>5 features (gender, race_ethnicity, parental_level_of_education, lunch, test_preparation_course)</td>
+                </tr>
+                <tr>
+                    <td><strong>Numerical Features</strong></td>
+                    <td>3 features (math_score - target, reading_score, writing_score)</td>
+                </tr>
+                <tr>
+                    <td><strong>Data Quality</strong></td>
+                    <td>✅ No missing values, ✅ No duplicates</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Project Architecture -->
+        <div class="section">
+            <h2>4. Project Architecture</h2>
+            <h3>4.1 Directory Structure</h3>
+            <div class="code-block">mlproject/
+├── src/                          # Core source code
+│   ├── components/               # ML pipeline components
+│   │   ├── data_ingestion.py    # Data loading & splitting
+│   │   ├── data_transformation.py # Feature preprocessing
+│   │   └── model_trainer.py      # Model training & selection
+│   ├── pipeline/                 # End-to-end pipelines
+│   │   ├── train_pipeline.py    # Training orchestration
+│   │   └── predict_pipeline.py  # Prediction pipeline
+│   ├── utils.py                  # Utility functions
+│   ├── logger.py                 # Logging configuration
+│   └── exception.py              # Custom exception handling
+├── artifacts/                     # Saved models & data
+│   ├── model.pkl                # Trained model
+│   ├── preprocessor.pkl         # Preprocessing pipeline
+│   ├── train.csv                # Training data
+│   ├── test.csv                 # Test data
+│   └── raw.csv                  # Original data
+├── templates/                     # Flask HTML templates
+│   ├── index.html               # Home page
+│   ├── home.html                # Prediction form
+│   └── documentation.html        # This page
+├── logs/                         # Application logs
+├── notebook/                     # Jupyter notebooks for EDA
+├── app.py                        # Flask web application
+├── requirements.txt             # Python dependencies
+└── setup.py                     # Package configuration</div>
+        </div>
+
+        <!-- Component Breakdown -->
+        <div class="section">
+            <h2>5. Component Breakdown</h2>
+            
+            <h3>5.1 Data Ingestion</h3>
+            <p><strong>File:</strong> <code>src/components/data_ingestion.py</code></p>
+            <p><strong>Purpose:</strong> Loads raw data, splits into train/test sets (80/20), and saves processed datasets.</p>
+            <ul>
+                <li>Reads data from <code>notebook/data/stud.csv</code></li>
+                <li>Performs train-test split (80/20 ratio, random_state=42)</li>
+                <li>Saves raw, train, and test data to <code>artifacts/</code> directory</li>
+                <li>Returns paths to train and test datasets</li>
+            </ul>
+
+            <h3>5.2 Data Transformation</h3>
+            <p><strong>File:</strong> <code>src/components/data_transformation.py</code></p>
+            <p><strong>Purpose:</strong> Creates and applies preprocessing pipeline for feature engineering.</p>
+            <p><strong>Numerical Features Processing:</strong></p>
+            <ul>
+                <li>Imputation: Median strategy</li>
+                <li>Scaling: StandardScaler</li>
+            </ul>
+            <p><strong>Categorical Features Processing:</strong></p>
+            <ul>
+                <li>Imputation: Most frequent strategy</li>
+                <li>Encoding: OneHotEncoder</li>
+                <li>Scaling: StandardScaler (with_mean=False)</li>
+            </ul>
+            <p>Saves preprocessor to <code>artifacts/preprocessor.pkl</code> for reuse during prediction.</p>
+
+            <h3>5.3 Model Trainer</h3>
+            <p><strong>File:</strong> <code>src/components/model_trainer.py</code></p>
+            <p><strong>Purpose:</strong> Trains multiple models, performs hyperparameter tuning, and selects the best model.</p>
+            <p><strong>Models Evaluated:</strong></p>
+            <ul>
+                <li>Random Forest Regressor</li>
+                <li>Decision Tree Regressor</li>
+                <li>Gradient Boosting Regressor</li>
+                <li>Linear Regression</li>
+                <li>XGBoost Regressor</li>
+                <li>CatBoost Regressor</li>
+                <li>AdaBoost Regressor</li>
+            </ul>
+            <p><strong>Process:</strong></p>
+            <ul>
+                <li>GridSearchCV with 3-fold cross-validation</li>
+                <li>Selects model with best R² score on test set</li>
+                <li>Minimum threshold: R² ≥ 0.6</li>
+                <li>Saves best model to <code>artifacts/model.pkl</code></li>
+            </ul>
+
+            <h3>5.4 Prediction Pipeline</h3>
+            <p><strong>File:</strong> <code>src/pipeline/predict_pipeline.py</code></p>
+            <p><strong>Classes:</strong></p>
+            <ul>
+                <li><strong>CustomData:</strong> Converts web form inputs into pandas DataFrame</li>
+                <li><strong>PredictPipeline:</strong> Loads preprocessor and model, transforms input, returns prediction</li>
+            </ul>
+
+            <h3>5.5 Utilities</h3>
+            <p><strong>File:</strong> <code>src/utils.py</code></p>
+            <ul>
+                <li><code>save_object()</code> - Saves Python objects using dill</li>
+                <li><code>load_object()</code> - Loads Python objects using pickle</li>
+                <li><code>evaluate_models()</code> - Trains and evaluates multiple models with GridSearchCV</li>
+            </ul>
+
+            <h3>5.6 Logging System</h3>
+            <p><strong>File:</strong> <code>src/logger.py</code></p>
+            <p>Creates timestamped log files in <code>logs/</code> directory with format:</p>
+            <div class="code-block">[timestamp] line_number module_name - level - message</div>
+
+            <h3>5.7 Exception Handling</h3>
+            <p><strong>File:</strong> <code>src/exception.py</code></p>
+            <p>Custom exception class that captures detailed error information including file name, line number, and error message.</p>
+        </div>
+
+        <!-- Data Flow -->
+        <div class="section">
+            <h2>6. Data Flow</h2>
+            
+            <h3>Training Flow:</h3>
+            <div class="code-block">Raw Data (stud.csv)
+    ↓
+Data Ingestion → Split (80/20) → Save train.csv, test.csv
+    ↓
+Data Transformation → Preprocessing → Save preprocessor.pkl
+    ↓
+Model Trainer → Train 7 models → GridSearchCV → Select best → Save model.pkl</div>
+
+            <h3>Prediction Flow:</h3>
+            <div class="code-block">User Input (Web Form)
+    ↓
+CustomData → Convert to DataFrame
+    ↓
+PredictPipeline → Load preprocessor.pkl → Transform input
+    ↓
+PredictPipeline → Load model.pkl → Predict → Return result</div>
+        </div>
+
+        <!-- Web Application -->
+        <div class="section">
+            <h2>7. Web Application</h2>
+            <p><strong>File:</strong> <code>app.py</code></p>
+            <p><strong>Framework:</strong> Flask</p>
+            
+            <h3>Routes:</h3>
+            <ul>
+                <li><strong>GET /</strong> - Home page (renders index.html)</li>
+                <li><strong>GET /predictdata</strong> - Prediction form (renders home.html)</li>
+                <li><strong>POST /predictdata</strong> - Processes form data and returns prediction</li>
+                <li><strong>GET /documentation</strong> - This documentation page</li>
+            </ul>
+
+            <h3>Form Fields:</h3>
+            <ul>
+                <li>Gender (dropdown: male/female)</li>
+                <li>Race/Ethnicity (dropdown: Group A-E)</li>
+                <li>Parental Education (dropdown: 6 education levels)</li>
+                <li>Lunch Type (dropdown: standard/free/reduced)</li>
+                <li>Test Preparation (dropdown: none/completed)</li>
+                <li>Reading Score (input: 0-100)</li>
+                <li>Writing Score (input: 0-100)</li>
+            </ul>
+
+            <p><strong>Server:</strong> Runs on <code>http://127.0.0.1:5001</code> (or <code>http://0.0.0.0:5001</code>)</p>
+        </div>
+
+        <!-- Technologies -->
+        <div class="section">
+            <h2>8. Technologies & Dependencies</h2>
+            <table>
+                <tr>
+                    <th>Technology</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><strong>pandas, numpy</strong></td>
+                    <td>Data manipulation and numerical operations</td>
+                </tr>
+                <tr>
+                    <td><strong>scikit-learn</strong></td>
+                    <td>Preprocessing, ML models, metrics, GridSearchCV</td>
+                </tr>
+                <tr>
+                    <td><strong>catboost, xgboost</strong></td>
+                    <td>Advanced gradient boosting models</td>
+                </tr>
+                <tr>
+                    <td><strong>Flask</strong></td>
+                    <td>Web framework for creating the application interface</td>
+                </tr>
+                <tr>
+                    <td><strong>dill</strong></td>
+                    <td>Object serialization (more robust than pickle)</td>
+                </tr>
+                <tr>
+                    <td><strong>seaborn, matplotlib</strong></td>
+                    <td>Data visualization (used in notebooks)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Usage Workflow -->
+        <div class="section">
+            <h2>9. Usage Workflow</h2>
+            <ol>
+                <li><strong>Install Dependencies:</strong>
+                    <div class="code-block">pip install -r requirements.txt</div>
+                </li>
+                <li><strong>Run Data Ingestion & Training:</strong>
+                    <div class="code-block">python src/components/data_ingestion.py</div>
+                    <p>This will automatically trigger data transformation and model training.</p>
+                </li>
+                <li><strong>Start Web Application:</strong>
+                    <div class="code-block">python app.py</div>
+                    <p>Server starts on <code>http://127.0.0.1:5001</code></p>
+                </li>
+                <li><strong>Make Predictions:</strong>
+                    <ul>
+                        <li>Navigate to <code>http://127.0.0.1:5001/predictdata</code></li>
+                        <li>Fill in the form with student details</li>
+                        <li>Click "Predict your Maths Score"</li>
+                        <li>View the predicted math score</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Design Patterns -->
+        <div class="section">
+            <h2>10. Design Patterns & Best Practices</h2>
+            <ul>
+                <li><strong>Modular Components:</strong> Separation of concerns (ingestion, transformation, training)</li>
+                <li><strong>Configuration Management:</strong> Using <code>@dataclass</code> for configuration</li>
+                <li><strong>Pipeline Pattern:</strong> Reusable preprocessing and prediction pipelines</li>
+                <li><strong>Exception Handling:</strong> Custom exceptions with detailed error context</li>
+                <li><strong>Logging:</strong> Comprehensive logging for debugging and monitoring</li>
+                <li><strong>Model Persistence:</strong> Saving preprocessor and model for production use</li>
+            </ul>
+        </div>
+
+        <!-- Known Issues -->
+        <div class="section">
+            <h2>11. Known Issues & Notes</h2>
+            <div class="warning">
+                <h3>⚠️ Bug in app.py (lines 34-35):</h3>
+                <p>The reading_score and writing_score are swapped when creating CustomData object. The form field labeled "Writing Score" uses <code>name="reading_score"</code> and vice versa.</p>
+            </div>
+            <div class="warning">
+                <h3>⚠️ HTML Form Labels:</h3>
+                <p>In home.html, the labels don't match the input names - "Writing Score" field has <code>name="reading_score"</code>.</p>
+            </div>
+        </div>
+
+        <!-- Project Strengths -->
+        <div class="section">
+            <h2>12. Project Strengths</h2>
+            <div class="success">
+                <ul>
+                    <li>✅ Complete end-to-end pipeline from data ingestion to deployment</li>
+                    <li>✅ Modular, maintainable code structure</li>
+                    <li>✅ Multiple ML models with hyperparameter tuning</li>
+                    <li>✅ User-friendly web interface for predictions</li>
+                    <li>✅ Comprehensive logging and error handling</li>
+                    <li>✅ Reproducible preprocessing pipeline</li>
+                    <li>✅ Production-ready model persistence</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="section" style="text-align: center; margin-top: 40px; padding: 20px; background: #667eea; color: white; border-left: none;">
+            <p style="margin: 0; font-size: 1.1em;">
+                <strong>Student Performance Prediction System</strong><br>
+                End-to-End Machine Learning Project
+            </p>
+            <div class="nav-links" style="margin-top: 20px;">
+                <a href="/" style="background: white; color: #667eea;">Home</a>
+                <a href="/predictdata" style="background: white; color: #667eea;">Make Prediction</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
